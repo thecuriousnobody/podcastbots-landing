@@ -18,7 +18,6 @@ const WaitlistForm = () => {
       setSubmitStatus('success');
       setEmail('');
     } catch (error) {
-      console.error('Error in handleSubmit:', error);
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);

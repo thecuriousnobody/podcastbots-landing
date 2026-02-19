@@ -1,4 +1,4 @@
-import { createTheme, Theme } from '@mui/material/styles';
+import { createTheme } from '@mui/material/styles';
 
 // Monochrome Color Palette
 export interface MonoPalette {
@@ -140,22 +140,6 @@ const baseTheme = createTheme({
         },
       },
     },
-    MuiCard: {
-      styleOverrides: {
-        root: {
-          borderRadius: '16px',
-          backgroundColor: monoPalette.paper,
-          boxShadow: `0 10px 30px ${monoPalette.shadow}`,
-          border: `1px solid ${monoPalette.border}`,
-          transition: 'all 0.3s ease',
-          '&:hover': {
-            transform: 'translateY(-4px)',
-            boxShadow: `0 15px 40px ${monoPalette.shadow}`,
-            borderColor: monoPalette.text.secondary,
-          },
-        },
-      },
-    },
     MuiPaper: {
       styleOverrides: {
         root: {
@@ -167,48 +151,8 @@ const baseTheme = createTheme({
         },
       },
     },
-    MuiAppBar: {
-      styleOverrides: {
-        root: {
-          backgroundColor: monoPalette.paper,
-          backgroundImage: 'none',
-          borderBottom: `1px solid ${monoPalette.border}`,
-          boxShadow: `0 4px 15px ${monoPalette.shadow}`,
-        },
-      },
-    },
   },
 });
 
-const lightTheme: Theme = createTheme({
-  ...baseTheme,
-  palette: {
-    ...baseTheme.palette,
-    mode: 'light',
-  },
-});
-
-const darkTheme: Theme = createTheme({
-  ...baseTheme,
-  palette: {
-    ...baseTheme.palette,
-    mode: 'dark',
-    background: {
-      default: '#121212',
-      paper: '#1A1A1A',
-    },
-    text: {
-      primary: '#F4F4F4',
-      secondary: '#B0B0B0',
-    },
-  },
-});
-
-const theme = lightTheme;
+const theme = baseTheme;
 export default theme;
-
-export { 
-  theme, 
-  lightTheme, 
-  darkTheme
-};

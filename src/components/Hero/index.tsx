@@ -1,18 +1,12 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import { Box, Typography } from '../../utils/mui';
 import { monoPalette } from '../../theme';
 import RoadmapTimeline from './RoadmapTimeline';
 import WaitlistAndFeatures from './WaitlistAndFeatures';
 import '../../styles/animations.css';
-
-// Import optimized images
-const robotLogo = {
-  small: new URL('../../assets/images/robot-small.webp', import.meta.url).href,
-  large: new URL('../../assets/images/robot-large.webp', import.meta.url).href,
-  fallback: new URL('../../assets/images/AI Bot For PodCastBots No Background Transparent.png', import.meta.url).href
-};
-
-// Lazy load components
+import robotSmall from '../../assets/images/robot-small.webp';
+import robotLarge from '../../assets/images/robot-large.webp';
+import robotFallback from '../../assets/images/AI Bot For PodCastBots No Background Transparent.png';
 
 const Hero = () => {
   return (
@@ -85,11 +79,11 @@ const Hero = () => {
             <picture>
               <source
                 type="image/webp"
-                srcSet={`${robotLogo.small} 200w, ${robotLogo.large} 400w`}
+                srcSet={`${robotSmall} 200w, ${robotLarge} 400w`}
                 sizes="(max-width: 600px) 120px, (max-width: 900px) 160px, 200px"
               />
               <img
-                src={robotLogo.fallback}
+                src={robotFallback}
                 alt="PodcastBots.ai Robot"
                 className="robot-float"
                 style={{ width: '100%', height: 'auto' }}
@@ -114,15 +108,11 @@ const Hero = () => {
 
         {/* Waitlist and Features */}
         <Box sx={{ mb: 4 }}>
-          <Suspense fallback={<Box sx={{ height: 200 }} />}>
-            <WaitlistAndFeatures />
-          </Suspense>
+          <WaitlistAndFeatures />
         </Box>
 
         {/* Roadmap */}
-        <Suspense fallback={<Box sx={{ height: 200 }} />}>
-          <RoadmapTimeline />
-        </Suspense>
+        <RoadmapTimeline />
 
         {/* Footer */}
         <Box

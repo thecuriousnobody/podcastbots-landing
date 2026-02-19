@@ -7,7 +7,6 @@ declare module 'lucide-react' {
     strokeWidth?: number
   }
 
-  export const ChevronDown: FC<IconProps>
   export const Search: FC<IconProps>
   export const Mic: FC<IconProps>
   export const Share2: FC<IconProps>

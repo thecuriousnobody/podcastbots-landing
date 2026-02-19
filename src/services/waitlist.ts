@@ -1,11 +1,8 @@
-import { 
-  collection, 
-  addDoc, 
-  serverTimestamp, 
-  getDocs, 
-  query, 
-  where,
-  FieldValue 
+import {
+  doc,
+  setDoc,
+  serverTimestamp,
+  FieldValue
 } from 'firebase/firestore/lite';
 import { db } from '../firebase';
 
@@ -16,40 +13,34 @@ interface WaitlistEntry {
   lastLogin: FieldValue;
 }
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export const addToWaitlist = async (email: string): Promise<void> => {
-  console.log('Attempting to add email to waitlist:', email);
-  
+  const trimmedEmail = email.trim().toLowerCase();
+
+  if (!trimmedEmail || !EMAIL_REGEX.test(trimmedEmail)) {
+    throw new Error('Please enter a valid email address.');
+  }
+
   if (!db) {
-    console.error('Firestore not initialized');
     throw new Error('Service unavailable. Please try again later.');
   }
 
   try {
-    // Check for existing email
-    const waitlistRef = collection(db, 'waitlist');
-    const q = query(waitlistRef, where("email", "==", email));
-    const querySnapshot = await getDocs(q);
-
-    if (!querySnapshot.empty) {
-      console.log('Email already exists in waitlist');
-      throw new Error('This email is already on the waitlist.');
-    }
-
-    // Add new entry
+    // Use email as document ID so duplicates are rejected by
+    // Firestore create-only rules (no read query needed)
+    const docRef = doc(db, 'waitlist', trimmedEmail);
     const entry: WaitlistEntry = {
-      email,
+      email: trimmedEmail,
       source: 'podcastbots.ai',
       signupDate: serverTimestamp(),
       lastLogin: serverTimestamp()
     };
 
-    const docRef = await addDoc(waitlistRef, entry);
-    console.log('Successfully added to waitlist with ID:', docRef.id);
-
+    await setDoc(docRef, entry);
   } catch (error) {
-    console.error('Error in addToWaitlist:', error);
-    if (error instanceof Error) {
-      throw error; // Re-throw if it's already our error
+    if (error instanceof Error && error.message.includes('PERMISSION_DENIED')) {
+      throw new Error('This email is already on the waitlist.');
     }
     throw new Error('Failed to join waitlist. Please try again.');
   }

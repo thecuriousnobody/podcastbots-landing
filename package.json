@@ -29,6 +29,11 @@
     "deploy": "npm run build && firebase deploy",
     "analyze": "source-map-explorer 'build/static/js/*.js'"
   },
+  "jest": {
+    "transformIgnorePatterns": [
+      "node_modules/(?!lucide-react)"
+    ]
+  },
   "eslintConfig": {
     "extends": [
       "react-app",
